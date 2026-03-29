@@ -1,0 +1,71 @@
+{
+  "week_id": "2026-W13",
+  "approved_on": "2026-03-29",
+  "theme": "Practical AI for data analytics and engineering teams",
+  "audience": "Data analytics and engineering",
+  "goals": [
+    "Help the team distinguish signal from hype",
+    "Connect current AI updates to practical team workflows",
+    "Keep one learning-first angle available if there is no major news"
+  ],
+  "selected_topics": [
+    {
+      "topic_id": "llm-evals",
+      "title": "LLM evaluations for internal tooling",
+      "summary": "How teams can evaluate prompt quality and reduce silent failures before rolling AI into production workflows.",
+      "rationale": "This is directly relevant for technical data teams adopting AI responsibly.",
+      "status": "upcoming",
+      "tags": [
+        "evaluation",
+        "reliability",
+        "llm"
+      ],
+      "source_links": [],
+      "sources": [
+        {
+          "title": "Evaluation best practices | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official guidance on designing eval objectives, datasets, metrics, and continuous evaluation."
+        },
+        {
+          "title": "Working with evals | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/evals?api-mode=responses",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official workflow for building and running evals programmatically."
+        },
+        {
+          "title": "Evaluation concepts | LangSmith Docs",
+          "url": "https://docs.langchain.com/langsmith/evaluation-concepts",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Useful practical breakdown of offline vs online evaluation and production feedback loops."
+        }
+      ],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W13"
+    }
+  ],
+  "backlog_topics": [
+    {
+      "topic_id": "rag-basics",
+      "title": "RAG basics for internal knowledge systems",
+      "summary": "A simple explanation of when retrieval helps and when it adds complexity without enough value.",
+      "rationale": "Useful for future learning-first editions.",
+      "status": "backlog",
+      "tags": [
+        "rag",
+        "knowledge",
+        "retrieval"
+      ],
+      "source_links": [],
+      "sources": [],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W14"
+    }
+  ],
+  "rejected_topics": [],
+  "notes": "Keep the tone technical, practical, and relevant to team workflows."
+}

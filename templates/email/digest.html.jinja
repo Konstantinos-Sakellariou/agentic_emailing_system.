@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ edition.subject }}</title>
+    <style>
+      body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+      table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+      body { margin: 0; padding: 0; width: 100% !important; background: #f4f6f8; }
+      .wrapper { width: 100%; padding: 24px 0; background: #f4f6f8; }
+      .main { width: 100%; max-width: 680px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; }
+      .header { background: #15324b; color: #ffffff; padding: 28px 24px; }
+      .content { padding: 24px; }
+      .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #214766; color: #d8e8f7; font-family: Arial, Helvetica, sans-serif; font-size: 12px; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 26px; line-height: 32px; font-weight: 700; margin: 12px 0 8px; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 22px; color: #d8e8f7; margin: 0; }
+      .meta { font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 18px; color: #d8e8f7; margin-top: 8px; }
+      .section { margin-bottom: 24px; }
+      .section-title { font-family: Arial, Helvetica, sans-serif; font-size: 20px; line-height: 26px; font-weight: 700; color: #15324b; margin: 0 0 10px; }
+      .body { font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 23px; color: #263645; margin: 0 0 12px; }
+      .bullets { margin: 0; padding-left: 18px; color: #263645; font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 23px; }
+      .sources { margin-top: 12px; padding: 12px 14px; background: #f7fafc; border-radius: 10px; }
+      .sources-title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 18px; font-weight: 700; color: #15324b; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+      .source-item { font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 20px; color: #415364; margin: 0 0 6px; }
+      .source-link { color: #0b5cad; text-decoration: underline; }
+      .discussion { margin-top: 24px; padding: 16px; border-radius: 12px; background: #eef6fb; border: 1px solid #d7e7f5; }
+      .discussion-title { font-family: Arial, Helvetica, sans-serif; font-size: 18px; line-height: 24px; font-weight: 700; color: #15324b; margin: 0 0 8px; }
+      .footer { padding: 0 24px 24px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 20px; color: #5b6875; }
+      @media only screen and (max-width: 680px) {
+        .content { padding: 18px !important; }
+        .header { padding: 22px 18px !important; }
+        .title { font-size: 22px !important; line-height: 28px !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <center class="wrapper">
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <td align="center">
+            <table role="presentation" cellpadding="0" cellspacing="0" class="main">
+              <tr>
+                <td class="header">
+                  <div class="pill">Daily AI Digest</div>
+                  <div class="title">{{ edition.subject }}</div>
+                  <p class="subtitle">{{ edition.preview_text }}</p>
+                  <div class="meta">Estimated reading time: {{ edition.estimated_read_minutes }} minutes</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="content">
+                  {% if recipient %}
+                  <div class="body">Hi {{ recipient.name }},</div>
+                  {% endif %}
+
+                  {% for section in edition.sections %}
+                  <div class="section">
+                    <div class="section-title">{{ section.heading }}</div>
+                    <div class="body">{{ section.body }}</div>
+                    {% if section.bullets %}
+                    <ul class="bullets">
+                      {% for bullet in section.bullets %}
+                      <li>{{ bullet }}</li>
+                      {% endfor %}
+                    </ul>
+                    {% endif %}
+                    {% if section.sources %}
+                    <div class="sources">
+                      <div class="sources-title">Sources</div>
+                      {% for source in section.sources %}
+                      <div class="source-item">
+                        <a class="source-link" href="{{ source.url }}">{{ source.title }}</a>
+                        {% if source.published_on %} | Published: {{ source.published_on }}{% endif %}
+                        {% if source.noted_on %} | Checked: {{ source.noted_on }}{% endif %}
+                        {% if source.context %} | {{ source.context }}{% endif %}
+                      </div>
+                      {% endfor %}
+                    </div>
+                    {% endif %}
+                  </div>
+                  {% endfor %}
+
+                  {% if edition.discussion_prompt %}
+                  <div class="discussion">
+                    <div class="discussion-title">Discussion prompt</div>
+                    <div class="body" style="margin:0;">{{ edition.discussion_prompt }}</div>
+                  </div>
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <td class="footer">
+                  Generated for a technical data analytics and engineering audience.
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </center>
+  </body>
+</html>

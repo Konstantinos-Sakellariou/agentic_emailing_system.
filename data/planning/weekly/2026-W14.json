@@ -1,0 +1,342 @@
+{
+  "week_id": "2026-W14",
+  "approved_on": "2026-03-29",
+  "theme": "Practical AI capabilities that matter for data analytics and engineering teams",
+  "audience": "Data analytics and engineering",
+  "planning_day": "Friday afternoon",
+  "send_days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+  ],
+  "send_time": "08:00",
+  "timezone": "Europe/Amsterdam",
+  "topic_buckets": [
+    "AI platforms and capabilities",
+    "LLM engineering",
+    "Evaluations and reliability",
+    "Agents and workflows",
+    "RAG and knowledge systems",
+    "Multimodal AI",
+    "Data engineering for AI",
+    "MLOps and AI ops",
+    "Foundations and concepts"
+  ],
+  "platform_focus": [
+    "OpenAI",
+    "Anthropic",
+    "LangChain",
+    "Model Context Protocol"
+  ],
+  "goals": [
+    "Keep the team current on meaningful AI platform and capability changes",
+    "Explain one reusable technical concept each day",
+    "Always answer why the topic matters for our data workflows",
+    "Use source-backed references with dates and practical follow-up links"
+  ],
+  "selected_topics": [
+    {
+      "topic_id": "llm-evals",
+      "title": "LLM evaluations for internal tooling",
+      "summary": "How teams can evaluate prompt quality and reduce silent failures before rolling AI into production workflows.",
+      "rationale": "This matters for us because internal assistants and automations are only useful if we can measure quality, regressions, and failure modes reliably.",
+      "status": "upcoming",
+      "bucket": "Evaluations and reliability",
+      "capability_focus": "Offline and online evaluation workflows",
+      "platforms": [
+        "OpenAI",
+        "LangSmith"
+      ],
+      "tags": [
+        "evaluation",
+        "reliability",
+        "llm"
+      ],
+      "source_links": [],
+      "sources": [
+        {
+          "title": "Evaluation best practices | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official guidance on eval objectives, datasets, scorecards, and continuous quality checks."
+        },
+        {
+          "title": "Working with evals | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/evals?api-mode=responses",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official guide to running evals with the API."
+        },
+        {
+          "title": "Evaluation concepts | LangSmith Docs",
+          "url": "https://docs.langchain.com/langsmith/evaluation-concepts",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Useful practical breakdown of offline and online evaluation patterns."
+        }
+      ],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W14"
+    },
+    {
+      "topic_id": "reasoning-models",
+      "title": "Reasoning models for multi-step analytics tasks",
+      "summary": "When reasoning-oriented models are worth the latency and cost tradeoff for analysis, planning, and tool-using workflows.",
+      "rationale": "This matters for us because some analytics and engineering tasks benefit from stronger reasoning, but only if the extra latency and cost produce better decisions or safer automation.",
+      "status": "upcoming",
+      "bucket": "AI platforms and capabilities",
+      "capability_focus": "Reasoning plus tool use",
+      "platforms": [
+        "OpenAI"
+      ],
+      "tags": [
+        "reasoning",
+        "latency",
+        "tradeoffs"
+      ],
+      "source_links": [],
+      "sources": [
+        {
+          "title": "Models overview | OpenAI API",
+          "url": "https://platform.openai.com/docs/models",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Reference point for model families and positioning."
+        },
+        {
+          "title": "Reasoning guide | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/reasoning",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official guidance on using reasoning-oriented models and their tradeoffs."
+        }
+      ],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W14"
+    },
+    {
+      "topic_id": "mcp-agents",
+      "title": "MCP and tool-connected agent workflows",
+      "summary": "How model-connected tools and structured context expand assistants beyond pure chat into real workflow execution.",
+      "rationale": "This matters for us because the real leverage for internal AI often appears when models can use tools, data sources, and repeatable context instead of only generating text.",
+      "status": "upcoming",
+      "bucket": "Agents and workflows",
+      "capability_focus": "Model Context Protocol and connected tools",
+      "platforms": [
+        "Anthropic",
+        "Model Context Protocol"
+      ],
+      "tags": [
+        "agents",
+        "tools",
+        "mcp"
+      ],
+      "source_links": [],
+      "sources": [
+        {
+          "title": "MCP overview | Anthropic Support",
+          "url": "https://support.anthropic.com/en/articles/11596036-anthropic-mcp-directory-faq",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Explains MCP as the open standard for connecting AI applications to tools and data sources."
+        },
+        {
+          "title": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io/introduction",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Protocol-level introduction to MCP and why connected context matters."
+        }
+      ],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W14"
+    },
+    {
+      "topic_id": "file-search-rag",
+      "title": "File search and RAG for internal knowledge access",
+      "summary": "Where hosted retrieval helps internal assistants answer with the right context, and where it adds complexity without enough value.",
+      "rationale": "This matters for us because many internal AI use cases depend on current company knowledge, not only model pretraining.",
+      "status": "upcoming",
+      "bucket": "RAG and knowledge systems",
+      "capability_focus": "Hosted retrieval and file search",
+      "platforms": [
+        "OpenAI"
+      ],
+      "tags": [
+        "rag",
+        "retrieval",
+        "knowledge"
+      ],
+      "source_links": [],
+      "sources": [
+        {
+          "title": "File search | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/tools-file-search?lang=javascript",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official guide to hosted retrieval through file search and vector stores."
+        }
+      ],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W14"
+    },
+    {
+      "topic_id": "multimodal-documents",
+      "title": "Multimodal document and screenshot understanding",
+      "summary": "How vision-capable models can read screenshots, PDFs, tables, and mixed inputs to support analytics and ops workflows.",
+      "rationale": "This matters for us because not all operational knowledge sits in clean tables, and multimodal input can unlock faster analysis of messy artefacts.",
+      "status": "upcoming",
+      "bucket": "Multimodal AI",
+      "capability_focus": "Vision and document understanding",
+      "platforms": [
+        "OpenAI"
+      ],
+      "tags": [
+        "vision",
+        "documents",
+        "multimodal"
+      ],
+      "source_links": [],
+      "sources": [
+        {
+          "title": "Images and vision | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/images-vision",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official guide to image understanding and vision workflows."
+        },
+        {
+          "title": "PDF and file inputs | OpenAI API",
+          "url": "https://platform.openai.com/docs/guides/pdf-files",
+          "published_on": null,
+          "noted_on": "2026-03-29",
+          "context": "Official guide to working with PDF-style document inputs."
+        }
+      ],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W14"
+    }
+  ],
+  "scheduled_editions": [
+    {
+      "edition_date": "2026-03-30",
+      "weekday": "Monday",
+      "topic_id": "llm-evals",
+      "mode": "learning-first",
+      "bucket": "Evaluations and reliability",
+      "capability_focus": "Offline and online evaluation workflows",
+      "why_it_matters_for_us": "If we start using AI in internal analytics or engineering workflows, we need a way to measure quality and catch regressions before they become silent operational issues.",
+      "learning_goal": "Understand the difference between trying prompts ad hoc and running a repeatable evaluation loop.",
+      "practical_example": "Take one internal workflow, such as generating SQL helpers or documentation summaries, and define 5 to 10 test cases with clear pass-fail expectations before scaling it further.",
+      "discussion_prompt": "Reply with one internal workflow where we should start using evals first, or one failure mode you think our team would most likely miss without a proper evaluation loop.",
+      "send_time": "08:00",
+      "timezone": "Europe/Amsterdam",
+      "platforms": [
+        "OpenAI",
+        "LangSmith"
+      ],
+      "notes": "Strong first-day learning anchor."
+    },
+    {
+      "edition_date": "2026-03-31",
+      "weekday": "Tuesday",
+      "topic_id": "reasoning-models",
+      "mode": "hybrid",
+      "bucket": "AI platforms and capabilities",
+      "capability_focus": "Reasoning plus tool use",
+      "why_it_matters_for_us": "We should know when a stronger reasoning model actually improves multi-step analytics work and when it only adds latency and cost.",
+      "learning_goal": "Learn to match task type to model capability instead of defaulting to the biggest model available.",
+      "practical_example": "Compare one short classification task with one multi-step analysis task and note where higher reasoning depth changes the output quality enough to justify the tradeoff.",
+      "discussion_prompt": "Reply with one analytics or engineering task where you suspect a reasoning-heavy model could actually outperform a faster cheaper option, and why.",
+      "send_time": "08:00",
+      "timezone": "Europe/Amsterdam",
+      "platforms": [
+        "OpenAI"
+      ],
+      "notes": "Platform capability day."
+    },
+    {
+      "edition_date": "2026-04-01",
+      "weekday": "Wednesday",
+      "topic_id": "mcp-agents",
+      "mode": "learning-first",
+      "bucket": "Agents and workflows",
+      "capability_focus": "Model Context Protocol and connected tools",
+      "why_it_matters_for_us": "The biggest internal productivity gain often comes from assistants that can use our tools and data, not from chat alone.",
+      "learning_goal": "Understand why connected context changes what an assistant can actually do for a technical team.",
+      "practical_example": "Imagine an internal assistant that can pull a metrics definition, query documentation, and draft a summary in one flow instead of asking the user to paste all the context manually.",
+      "discussion_prompt": "Reply with one internal tool or data source you would most want an AI assistant to connect to first.",
+      "send_time": "08:00",
+      "timezone": "Europe/Amsterdam",
+      "platforms": [
+        "Anthropic",
+        "Model Context Protocol"
+      ],
+      "notes": "Agent workflow day."
+    },
+    {
+      "edition_date": "2026-04-02",
+      "weekday": "Thursday",
+      "topic_id": "file-search-rag",
+      "mode": "hybrid",
+      "bucket": "RAG and knowledge systems",
+      "capability_focus": "Hosted retrieval and file search",
+      "why_it_matters_for_us": "Many useful internal AI assistants need current company knowledge, and retrieval is often the bridge between the model and that knowledge.",
+      "learning_goal": "Understand when retrieval improves relevance and when it adds unnecessary system complexity.",
+      "practical_example": "Test a small knowledge base of internal docs and compare answers with and without retrieval for questions that depend on recent internal information.",
+      "discussion_prompt": "Reply with one knowledge-heavy question our team asks repeatedly that would benefit from retrieval instead of manual searching.",
+      "send_time": "08:00",
+      "timezone": "Europe/Amsterdam",
+      "platforms": [
+        "OpenAI"
+      ],
+      "notes": "Practical internal knowledge day."
+    },
+    {
+      "edition_date": "2026-04-03",
+      "weekday": "Friday",
+      "topic_id": "multimodal-documents",
+      "mode": "learning-first",
+      "bucket": "Multimodal AI",
+      "capability_focus": "Vision and document understanding",
+      "why_it_matters_for_us": "A lot of analytical and operational information lives in screenshots, PDFs, and messy documents rather than clean structured tables.",
+      "learning_goal": "See where multimodal inputs can save manual extraction work and where human review still matters.",
+      "practical_example": "Use one screenshot or PDF report and compare what the model extracts versus what a human would still need to verify before acting on it.",
+      "discussion_prompt": "Reply with one document or screenshot-based workflow that feels painful today and might be improved by multimodal AI.",
+      "send_time": "08:00",
+      "timezone": "Europe/Amsterdam",
+      "platforms": [
+        "OpenAI"
+      ],
+      "notes": "Friday capability expansion day."
+    }
+  ],
+  "backlog_topics": [
+    {
+      "topic_id": "structured-outputs",
+      "title": "Structured outputs for reliable downstream automation",
+      "summary": "How to move from free-form text to predictable structured AI outputs that are easier to validate and use in data workflows.",
+      "rationale": "Useful next step once the team is comfortable with evals and retrieval.",
+      "status": "backlog",
+      "bucket": "LLM engineering",
+      "capability_focus": "Structured responses and schema control",
+      "platforms": [
+        "OpenAI"
+      ],
+      "tags": [
+        "structured-outputs",
+        "schemas",
+        "automation"
+      ],
+      "source_links": [],
+      "sources": [],
+      "discussed_on": "2026-03-29",
+      "target_week": "2026-W15"
+    }
+  ],
+  "rejected_topics": [],
+  "notes": "Keep the tone technical, practical, concise, and always explicit about why the topic matters for our team."
+}
