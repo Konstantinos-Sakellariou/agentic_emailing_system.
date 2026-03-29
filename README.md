@@ -24,6 +24,8 @@ This project is designed so the codebase can live in a public GitHub repo withou
 
 That means you can keep the working email flow locally while publishing the project structure publicly.
 
+Before any public push, run a final privacy review. The repo includes a dedicated `github-privacy-reviewer` agent for that last safeguard.
+
 ## Editorial Model
 
 The digest has three operating modes:
@@ -57,6 +59,7 @@ Project-specific agents exist for both Claude and OpenAI prompt workflows.
 - Planning: `digest-planner`
 - Research: `ai-topic-researcher`
 - Verification: `source-verifier`
+- Privacy review: `github-privacy-reviewer`
 - Writing: `professional-digest-writer`
 - Review: `editorial-reviewer`
 - Delivery: `send-orchestrator`
@@ -77,6 +80,7 @@ flowchart TD
     I --> J["Recipients"]
     J --> K["Reply Synthesizer"]
     K --> B
+    H --> L["GitHub Privacy Reviewer"]
 ```
 
 ## End-to-End Flow
@@ -177,6 +181,16 @@ Open:
 - Preview a day's digest: `.venv/bin/python scripts/preview_today_digest.py --date 2026-03-30 --recipient-key konstantinos_sakellariou`
 - Send a day's digest: `.venv/bin/python scripts/send_today_digest.py --date 2026-03-30`
 - Send a Friday reminder: `.venv/bin/python scripts/send_planning_reminder.py --date 2026-04-03`
+
+## Before GitHub Push
+
+Run the final privacy review before any public push.
+
+- Check that `.env` is local only
+- Check that `data/recipients/private_recipients.json` is local only
+- Check that generated editions and send reports are ignored
+- Check that no docs or code include accidental personal or operational details
+- Use the `github-privacy-reviewer` agent as the final sign-off step
 
 ## Data Conventions
 

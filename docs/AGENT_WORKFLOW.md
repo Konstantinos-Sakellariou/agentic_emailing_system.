@@ -9,6 +9,7 @@ This project uses a dedicated editorial agent workflow rather than a single mono
 - `digest_planner`
 - `ai_topic_researcher`
 - `source_verifier`
+- `github_privacy_reviewer`
 - `professional_digest_writer`
 - `editorial_reviewer`
 - `send_orchestrator`
@@ -21,6 +22,7 @@ These prompts live in [`agents/openai`](../agents/openai).
 - `@digest-planner`
 - `@ai-topic-researcher`
 - `@source-verifier`
+- `@github-privacy-reviewer`
 - `@professional-digest-writer`
 - `@editorial-reviewer`
 - `@send-orchestrator`
@@ -44,6 +46,7 @@ flowchart TD
     J --> K["Recipients Reply by Email"]
     K --> L["Reply Synthesizer"]
     L --> B
+    I --> M["GitHub Privacy Reviewer"]
 ```
 
 ## Responsibilities by Stage
@@ -54,14 +57,28 @@ flowchart TD
    Finds source-backed AI topics that matter for the team.
 3. `Source Verifier`
    Confirms freshness, quality, and dates for sources.
-4. `Professional Digest Writer`
+4. `GitHub Privacy Reviewer`
+   Runs the final pre-push scan for secrets, personal data, local paths, and accidentally tracked private outputs.
+5. `Professional Digest Writer`
    Writes the actual 5-minute internal digest.
-5. `Editorial Reviewer`
+6. `Editorial Reviewer`
    Tightens tone, usefulness, and readability before send.
-6. `Send Orchestrator`
+7. `Send Orchestrator`
    Handles rendering, sending, and archival.
-7. `Reply Synthesizer`
+8. `Reply Synthesizer`
    Pulls follow-up insights into backlog and future planning.
+
+## Pre-Push Privacy Gate
+
+Before any public GitHub push, run the `github-privacy-reviewer` as a final gate.
+
+It should verify:
+
+- `.env` stays untracked
+- `data/recipients/private_recipients.json` stays untracked
+- generated editions and send reports stay untracked
+- no docs or code accidentally expose private names, emails, local paths, or credentials
+- any findings are marked as either blocking or non-blocking cleanup
 
 ## Notes on Scheduling
 

@@ -12,9 +12,14 @@ Recommended pipeline:
 6. `send_orchestrator.md`
 7. `reply_synthesizer.md`
 
+Pre-push publishing gate:
+
+1. `github_privacy_reviewer.md`
+
 Each agent should work from the approved weekly plan and preserve:
 
 - technical, practical tone
 - 5-minute-read target
 - source links with dates
 - one discussion prompt at the end
+- privacy-safe public publishing

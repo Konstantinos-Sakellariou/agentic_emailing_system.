@@ -20,6 +20,7 @@ flowchart LR
     N --> O["Reply Synthesizer"]
     O --> P["Backlog / future topics / next Friday planning"]
     P --> C
+    Q["GitHub Privacy Reviewer before public push"] --> R["Safe public repo update"]
 ```
 
 ## What Each Block Means
@@ -52,3 +53,7 @@ flowchart LR
   Each email ends with a small question to keep the topic alive.
 - `Reply Synthesizer`
   Feeds useful replies back into the next planning cycle.
+- `GitHub Privacy Reviewer before public push`
+  Scans the repo for secrets, personal data, local paths, and accidentally tracked private outputs before anything is published.
+- `Safe public repo update`
+  Only public-safe code, docs, templates, and example data are pushed.
